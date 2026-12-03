@@ -1,0 +1,67 @@
+{
+  "selection_metric": "validation_f1",
+  "best_overall": {
+    "feature_set": "lexical",
+    "model_name": "random_forest",
+    "feature_columns": [
+      "word_tfidf_cosine",
+      "char_tfidf_cosine",
+      "jaccard_unigram",
+      "jaccard_bigram",
+      "dice_similarity",
+      "normalized_levenshtein",
+      "token_containment",
+      "length_ratio"
+    ],
+    "best_params": {
+      "n_estimators": 100,
+      "max_depth": 16,
+      "min_samples_leaf": 1
+    },
+    "val_f1": 0.9879194630872483,
+    "val_precision": 0.9945945945945946,
+    "val_recall": 0.9813333333333333,
+    "val_accuracy": 0.990405117270789
+  },
+  "best_combined": {
+    "feature_set": "combined",
+    "model_name": "random_forest",
+    "feature_columns": [
+      "word_tfidf_cosine",
+      "char_tfidf_cosine",
+      "jaccard_unigram",
+      "jaccard_bigram",
+      "dice_similarity",
+      "normalized_levenshtein",
+      "token_containment",
+      "length_ratio",
+      "semantic_cosine"
+    ],
+    "best_params": {
+      "n_estimators": 100,
+      "max_depth": 16,
+      "min_samples_leaf": 1
+    },
+    "val_f1": 0.9852348993288591,
+    "val_precision": 0.9918918918918919,
+    "val_recall": 0.9786666666666667,
+    "val_accuracy": 0.988272921108742
+  },
+  "baseline_tfidf_threshold": {
+    "threshold": 0.15,
+    "baseline_feature": "word_tfidf_cosine"
+  },
+  "saved_combined_models": [
+    "tfidf_threshold",
+    "logistic_regression",
+    "random_forest",
+    "svm"
+  ],
+  "dataset_provenance": {
+    "dataset": "PAN-PC-11",
+    "profile": "development",
+    "train_rows": 4375,
+    "val_rows": 938,
+    "group_cv": true
+  }
+}

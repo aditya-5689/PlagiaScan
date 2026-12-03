@@ -1,0 +1,131 @@
+project:
+  name: "PlagiaScan"
+  title: "Student Essay Plagiarism Detection Using NLP and Machine Learning"
+  random_seed: 42
+
+environment:
+  python_version: "3.11"
+  device: "cpu"
+  jupyter_kernel_name: "plagiascan"
+  jupyter_kernel_display_name: "Python 3.11 (PlagiaScan)"
+
+paths:
+  raw_data_dir: "data/raw"
+  primary_corpus_dir: "data/raw/PAN-PC-11"
+  processed_dir: "data/processed"
+  features_dir: "data/features"
+  embedding_cache_dir: "data/features/embedding_cache"
+  models_dir: "models"
+  indexes_dir: "indexes"
+  results_dir: "results"
+  figures_dir: "results/figures"
+  notebooks_dir: "notebooks"
+  nltk_data_dir: ".venv/nltk_data"
+
+dataset:
+  supported_corpora:
+    - "PAN-PC-11"
+    - "PAN-PC-10"
+  language_filter: "en"
+  plagiarism_scope: "external"
+  min_passage_chars: 50
+  max_passage_chars: 2500
+  deduplicate_passages: true
+  splits:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  negative_sampling:
+    unrelated_ratio: 1.0
+    hard_negative_ratio: 0.5
+  active_profile: "development"
+  profiles:
+    smoke_test:
+      max_suspicious_docs: 25
+      max_pairs: 100
+      description: "Tiny test fixture or micro subset for fast verification"
+    development:
+      max_suspicious_docs: 1000
+      max_pairs: 2500
+      description: "Approximately 1,000 suspicious documents with required source documents"
+    standard:
+      max_suspicious_docs: 3000
+      max_pairs: 20000
+      description: "Larger representative subset for laptop execution"
+    full:
+      max_suspicious_docs: null
+      max_pairs: null
+      description: "All eligible documents in the extracted corpus"
+
+preprocessing:
+  unicode_normalization: "NFKC"
+  lowercase: true
+  normalize_whitespace: true
+  remove_stopwords: false
+  lemmatize: false
+  passage_window_words: 120
+  passage_overlap_words: 40
+  min_sentence_chars: 20
+
+features:
+  word_tfidf:
+    ngram_range: [1, 2]
+    min_df: 2
+    max_df: 0.95
+    max_features: 50000
+    sublinear_tf: true
+  char_tfidf:
+    analyzer: "char_wb"
+    ngram_range: [3, 5]
+    min_df: 3
+    max_df: 0.95
+    max_features: 80000
+    sublinear_tf: true
+  semantic:
+    model_name: "sentence-transformers/all-MiniLM-L6-v2"
+    device: "cpu"
+    batch_size: 64
+    normalize_embeddings: true
+    segment_max_words: 180
+    segment_overlap_words: 30
+    cache_enabled: true
+  lexical_feature_names:
+    - "word_tfidf_cosine"
+    - "char_tfidf_cosine"
+    - "jaccard_unigram"
+    - "jaccard_bigram"
+    - "dice_similarity"
+    - "normalized_levenshtein"
+    - "token_containment"
+    - "length_ratio"
+  semantic_feature_names:
+    - "semantic_cosine"
+
+models:
+  selection_metric: "f1"
+  cv_folds: 3
+  baseline_tfidf_threshold:
+    thresholds: [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50]
+  logistic_regression:
+    C_grid: [0.1, 1.0, 10.0]
+    class_weight: ["balanced", null]
+    max_iter: 1000
+  random_forest:
+    n_estimators_grid: [100, 200]
+    max_depth_grid: [8, 16, null]
+    min_samples_leaf_grid: [1, 3]
+  svm:
+    C_grid: [0.1, 1.0, 10.0]
+    rbf_max_train_samples: 5000
+
+evaluation:
+  retrieval_k_values: [1, 5, 10, 20]
+  figure_dpi: 150
+
+detection_engine:
+  retrieval_top_k: 10
+  passage_window_words: 80
+  passage_overlap_words: 40
+  min_sentence_chars: 25
+  match_threshold: 0.50
+  merge_gap_chars: 20

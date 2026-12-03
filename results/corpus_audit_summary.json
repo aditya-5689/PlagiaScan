@@ -1,0 +1,53 @@
+{
+  "total_discovered_records": 26939,
+  "source_documents": {
+    "total": 11093,
+    "matched_txt_and_xml": 11092,
+    "txt_only": 0,
+    "xml_only": 1,
+    "languages": {
+      "en": 10420,
+      "de": 471,
+      "es": 202
+    }
+  },
+  "suspicious_documents": {
+    "total": 15846,
+    "matched_txt_and_xml": 15846,
+    "txt_only": 0,
+    "xml_only": 0,
+    "subsets": {
+      "external-detection-corpus": 11093,
+      "intrinsic-detection-corpus": 4753
+    },
+    "languages": {
+      "en": 15846
+    }
+  },
+  "annotations": {
+    "valid_total": 61063,
+    "external_valid": 49620,
+    "intrinsic_valid": 11443,
+    "invalid_total": 1,
+    "plagiarism_types": {
+      "artificial": 49801,
+      "translation": 6654,
+      "simulated": 4608
+    },
+    "obfuscation_types": {
+      "low": 19779,
+      "high": 19115,
+      "none": 10907,
+      "false": 6034,
+      "simulated": 4608,
+      "true": 620
+    }
+  },
+  "duplicate_documents": 0,
+  "xml_parse_errors": 0,
+  "skipped_meta_files": [
+    "D:\\PlagiaScan\\data\\raw\\PAN-PC-11\\part1\\intrinsic-detection-corpus\\retrieval-task.txt",
+    "D:\\PlagiaScan\\data\\raw\\PAN-PC-11\\part1\\readme.txt",
+    "D:\\PlagiaScan\\data\\raw\\PAN-PC-11\\part2\\external-detection-corpus\\retrieval-task.txt"
+  ]
+}

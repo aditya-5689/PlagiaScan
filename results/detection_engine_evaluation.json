@@ -1,0 +1,250 @@
+{
+  "index_stats": {
+    "num_documents": 10419,
+    "vocab_size": 60000,
+    "nnz": 37768990
+  },
+  "passage_query_retrieval_10419_docs": {
+    "num_queries": 50,
+    "recall@1": 0.58,
+    "recall@5": 0.68,
+    "recall@10": 0.76,
+    "recall@20": 0.8
+  },
+  "end_to_end_document_evaluation": {
+    "retrieval_metrics": {
+      "recall@1": 0.25,
+      "recall@5": 0.45,
+      "recall@10": 0.5,
+      "recall@20": 0.65
+    },
+    "passage_detection_metrics": {
+      "mean_char_precision": 0.3938188392001948,
+      "mean_char_recall": 0.31161341985298313,
+      "mean_char_f1": 0.3225518483309927
+    },
+    "cases": [
+      {
+        "case_id": "external-detection-corpus::suspicious-document06615",
+        "top1_retrieved": "source-document03041",
+        "gold_sources": [
+          "source-document03041"
+        ],
+        "matched_sources": [
+          "source-document03041",
+          "source-document04019",
+          "source-document04720",
+          "source-document03447"
+        ],
+        "matched_text_coverage": 0.849677592692101,
+        "char_tp": 9481,
+        "pred_chars": 12650,
+        "gold_chars": 9481,
+        "char_precision": 0.7494861660079052,
+        "char_recall": 1.0,
+        "char_f1": 0.8568071935294383
+      },
+      {
+        "case_id": "external-detection-corpus::suspicious-document04040",
+        "top1_retrieved": "source-document01248",
+        "gold_sources": [
+          "source-document01248",
+          "source-document06522"
+        ],
+        "matched_sources": [
+          "source-document01248",
+          "source-document06522",
+          "source-document01761",
+          "source-document00222",
+          "source-document00625",
+          "source-document07938"
+        ],
+        "matched_text_coverage": 0.8444831844265273,
+        "char_tp": 9835,
+        "pred_chars": 11626,
+        "gold_chars": 11346,
+        "char_precision": 0.8459487355926372,
+        "char_recall": 0.8668253128855985,
+        "char_f1": 0.8562597945324744
+      },
+      {
+        "case_id": "external-detection-corpus::suspicious-document09836",
+        "top1_retrieved": "source-document01815",
+        "gold_sources": [
+          "source-document01169"
+        ],
+        "matched_sources": [
+          "source-document06292",
+          "source-document02469",
+          "source-document01229"
+        ],
+        "matched_text_coverage": 0.16782773907536416,
+        "char_tp": 0,
+        "pred_chars": 1060,
+        "gold_chars": 228,
+        "char_precision": 0.0,
+        "char_recall": 0.0,
+        "char_f1": 0.0
+      },
+      {
+        "case_id": "external-detection-corpus::suspicious-document04044",
+        "top1_retrieved": "source-document04839",
+        "gold_sources": [
+          "source-document06402",
+          "source-document08140"
+        ],
+        "matched_sources": [
+          "source-document06789",
+          "source-document05322",
+          "source-document02670",
+          "source-document04839",
+          "source-document05983",
+          "source-document07691"
+        ],
+        "matched_text_coverage": 0.39974881133937384,
+        "char_tp": 31,
+        "pred_chars": 4456,
+        "gold_chars": 1932,
+        "char_precision": 0.006956912028725314,
+        "char_recall": 0.016045548654244308,
+        "char_f1": 0.009705698184095179
+      },
+      {
+        "case_id": "external-detection-corpus::suspicious-document05721",
+        "top1_retrieved": "source-document02425",
+        "gold_sources": [
+          "source-document02425"
+        ],
+        "matched_sources": [
+          "source-document02425",
+          "source-document07457",
+          "source-document10606"
+        ],
+        "matched_text_coverage": 0.6118857699567679,
+        "char_tp": 7234,
+        "pred_chars": 10049,
+        "gold_chars": 12670,
+        "char_precision": 0.7198726241417056,
+        "char_recall": 0.5709550118389898,
+        "char_f1": 0.6368238038646068
+      },
+      {
+        "case_id": "external-detection-corpus::suspicious-document03109",
+        "top1_retrieved": "source-document09740",
+        "gold_sources": [
+          "source-document04809",
+          "source-document09251"
+        ],
+        "matched_sources": [
+          "source-document01981",
+          "source-document05685"
+        ],
+        "matched_text_coverage": 0.05695736563817683,
+        "char_tp": 408,
+        "pred_chars": 851,
+        "gold_chars": 10722,
+        "char_precision": 0.4794359576968273,
+        "char_recall": 0.038052602126468944,
+        "char_f1": 0.07050894322993174
+      },
+      {
+        "case_id": "external-detection-corpus::suspicious-document06827",
+        "top1_retrieved": "source-document05835",
+        "gold_sources": [
+          "source-document01892",
+          "source-document03000"
+        ],
+        "matched_sources": [
+          "source-document05835",
+          "source-document08361",
+          "source-document03476",
+          "source-document10642",
+          "source-document02882",
+          "source-document00849",
+          "source-document06560"
+        ],
+        "matched_text_coverage": 0.17002684333771204,
+        "char_tp": 169,
+        "pred_chars": 2977,
+        "gold_chars": 13301,
+        "char_precision": 0.056768558951965066,
+        "char_recall": 0.012705811593113299,
+        "char_f1": 0.02076422164885121
+      },
+      {
+        "case_id": "external-detection-corpus::suspicious-document06951",
+        "top1_retrieved": "source-document01761",
+        "gold_sources": [
+          "source-document04088",
+          "source-document05272"
+        ],
+        "matched_sources": [
+          "source-document01761",
+          "source-document00222",
+          "source-document00948"
+        ],
+        "matched_text_coverage": 0.3475930208114358,
+        "char_tp": 2751,
+        "pred_chars": 6614,
+        "gold_chars": 15163,
+        "char_precision": 0.41593589355911703,
+        "char_recall": 0.18142847721427158,
+        "char_f1": 0.2526518804243008
+      },
+      {
+        "case_id": "external-detection-corpus::suspicious-document06409",
+        "top1_retrieved": "source-document04876",
+        "gold_sources": [
+          "source-document09080"
+        ],
+        "matched_sources": [
+          "source-document04876",
+          "source-document00727",
+          "source-document10604",
+          "source-document03454"
+        ],
+        "matched_text_coverage": 0.14641654641654642,
+        "char_tp": 0,
+        "pred_chars": 1522,
+        "gold_chars": 1754,
+        "char_precision": 0.0,
+        "char_recall": 0.0,
+        "char_f1": 0.0
+      },
+      {
+        "case_id": "external-detection-corpus::suspicious-document06920",
+        "top1_retrieved": "source-document01225",
+        "gold_sources": [
+          "source-document07336"
+        ],
+        "matched_sources": [
+          "source-document07336",
+          "source-document01352",
+          "source-document01225",
+          "source-document08477",
+          "source-document05138",
+          "source-document09118",
+          "source-document09147",
+          "source-document01925",
+          "source-document10438"
+        ],
+        "matched_text_coverage": 0.48052432461235145,
+        "char_tp": 5986,
+        "pred_chars": 9018,
+        "gold_chars": 13917,
+        "char_precision": 0.6637835440230649,
+        "char_recall": 0.4301214342171445,
+        "char_f1": 0.5219969478962284
+      }
+    ]
+  },
+  "mode_checks": {
+    "case_id": "external-detection-corpus::suspicious-document06615",
+    "source_doc_id": "source-document03041",
+    "mode_a_coverage": 0.7566,
+    "mode_b_coverage": 0.7566,
+    "mode_c_coverage": 0.8497,
+    "mode_c_marks": 6
+  },
+  "elapsed_sec": 183.08
+}

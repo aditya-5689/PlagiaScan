@@ -1,0 +1,37 @@
+{
+  "lexical_features": [
+    "word_tfidf_cosine",
+    "char_tfidf_cosine",
+    "jaccard_unigram",
+    "jaccard_bigram",
+    "dice_similarity",
+    "normalized_levenshtein",
+    "token_containment",
+    "length_ratio"
+  ],
+  "semantic_features": [
+    "semantic_cosine"
+  ],
+  "all_features": [
+    "word_tfidf_cosine",
+    "char_tfidf_cosine",
+    "jaccard_unigram",
+    "jaccard_bigram",
+    "dice_similarity",
+    "normalized_levenshtein",
+    "token_containment",
+    "length_ratio",
+    "semantic_cosine"
+  ],
+  "semantic_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "word_ngram_range": [
+    1,
+    2
+  ],
+  "char_ngram_range": [
+    3,
+    5
+  ],
+  "remove_stopwords": false,
+  "lemmatize": false
+}
